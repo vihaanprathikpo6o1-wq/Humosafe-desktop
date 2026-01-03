@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HUMOSAFE SOC | Pro Command</title>
+    <style>
+        :root { --bg: #010409; --panel: #0d1117; --accent: #58a6ff; --danger: #f85149; --ai: #a371f7; --border: #30363d; --safe: #3fb950; }
+        body { margin: 0; background: var(--bg); color: #c9d1d9; font-family: 'Inter', sans-serif; display: grid; grid-template-columns: 320px 1fr 340px; height: 100vh; overflow: hidden; }
+
+        aside { background: var(--panel); border: 1px solid var(--border); margin: 10px; border-radius: 12px; display: flex; flex-direction: column; padding: 20px; gap: 15px; }
+        .label { font-size: 10px; font-weight: 800; color: #484f58; text-transform: uppercase; letter-spacing: 2px; }
+        
+        /* 9-Axis Visualizer */
+        .tilt-box { height: 120px; background: #000; border: 1px solid var(--border); border-radius: 8px; position: relative; display: flex; align-items: center; justify-content: center; }
+        .crosshair { position: absolute; background: #1a1e26; width: 100%; height: 1px; }
+        .dot { width: 10px; height: 10px; background: var(--accent); border-radius: 50%; position: absolute; box-shadow: 0 0 15px var(--accent); }
+
+        /* Hardware Cards */
+        .card { background: #161b22; border: 1px solid var(--border); padding: 12px; border-radius: 8px; }
+        .data-v { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #fff; display: block; margin-top: 4px; }
+        .sub { font-size: 9px; color: #8b949e; }
+
+        /* Main Viewport */
+        main { display: grid; grid-template-rows: 1fr 220px; padding: 10px; gap: 10px; }
+        .feed { background: #000; border-radius: 12px; border: 1px solid var(--border); position: relative; overflow: hidden; }
+        .hud-top { position: absolute; top: 15px; left: 15px; background: rgba(0,0,0,0.8); border: 1px solid var(--ai); color: var(--ai); padding: 5px 10px; border-radius: 4px; font-size: 11px; font-weight: 900; }
+
+        /* Terminal & Buttons */
+        .terminal { background: #080a0f; border: 1px solid var(--border); border-radius: 8px; padding: 15px; font-family: monospace; font-size: 11px; overflow-y: auto; }
+        .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .btn { padding: 12px; background: transparent; border: 1px solid var(--border); color: var(--accent); border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 10px; }
+        .btn-sos { border-color: var(--danger); color: var(--danger); }
+    </style>
+</head>
+<body>
+    <aside>
+        <div style="font-weight: 900; color: var(--accent); font-size: 20px; margin-bottom: 10px;">HUMOSYNC<span style="font-weight:100; color:#fff;">.SOC</span></div>
+        
+        <span class="label">Orientation (MPU9250)</span>
+        <div class="tilt-box">
+            <div class="crosshair"></div><div class="crosshair" style="transform:rotate(90deg)"></div>
+            <div class="dot" id="tilt-dot"></div>
+        </div>
+
+        <span class="label">Environmental Awareness</span>
+        <div class="card"><span class="sub">ULTRASONIC DISTANCE</span><span class="data-v">142.42 CM</span></div>
+        <div class="card"><span class="sub">PIR SENSOR STATE</span><span class="data-v" style="color:var(--safe)">SECURE_IDLE</span></div>
+
+        <span class="label">Navigation (GPS)</span>
+        <div class="card">
+            <span class="data-v">11.6643° N, 78.1460° E</span>
+            <span class="sub" style="color:var(--accent)">SATS: 11 | LOCK: 3D_STABLE</span>
+        </div>
+    </aside>
+
+    <main>
+        <div class="feed">
+            <div class="hud-top">NEURAL_ENGINE: AUTHORIZED_USER</div>
+            <div style="position:absolute; bottom:20px; right:20px; color:rgba(255,255,255,0.05); font-weight:900; font-size:32px;">LIVE_CAM_FEED</div>
+        </div>
+        <div class="terminal">
+            <div style="color:var(--ai)">[LOG] Autonomous surveillance active.</div>
+            <div style="color:#545d68">[17:09:20] GSM Call Service Ready. Signal: -48dBm</div>
+            <div style="color:var(--safe)">[RFID] ID: E24A1B - ACCESS GRANTED (Admin)</div>
+        </div>
+    </main>
+
+    <aside>
+        <span class="label">GSM & Comms Alerts</span>
+        <div class="card">
+            <span class="sub">SIM800L STATUS</span>
+            <span class="data-v">READY / NETWORK_CONNECTED</span>
+        </div>
+
+        <span class="label">Threat Analytics</span>
+        <div style="height:120px; background:#000; border-radius:8px; border:1px solid var(--border); display:flex; align-items:flex-end; gap:5px; padding:15px;">
+            <div style="height:30%; width:100%; background:var(--accent);"></div>
+            <div style="height:50%; width:100%; background:var(--accent);"></div>
+            <div style="height:85%; width:100%; background:var(--danger);"></div>
+            <div style="height:45%; width:100%; background:var(--accent);"></div>
+        </div>
+
+        <span class="label">Manual Override Controls</span>
+        <div class="btn-grid">
+            <button class="btn">PAN SERVO L</button>
+            <button class="btn">PAN SERVO R</button>
+            <button class="btn">BUZZER ON/OFF</button>
+            <button class="btn">RESET CALIB</button>
+            <button class="btn btn-sos" style="grid-column: span 2;">INITIATE EMERGENCY GSM CALL</button>
+        </div>
+    </aside>
+</body>
+</html>
